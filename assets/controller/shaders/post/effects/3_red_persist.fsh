@@ -12,18 +12,19 @@ layout(location = 0) out vec4 fragColor;
 void main() {
     
     vec4 currentColor = texture(MainSampler, texCoord);
-    vec2 incomingData = getData(3, MainSampler);
+    vec2 incomingParticle = getData(3, MainSampler);
 
-    bool hasIncomingData = hasData(3, MainSampler);
+    bool hasIncomingParticle = hasData(3, MainSampler);
 
     vec4 previousColor = texture(PreviousSampler, texCoord);
     vec2 storedData = getData(3, PreviousSampler);
 
     float percentage = storedData.x;
-    if (hasIncomingData) percentage = incomingData.x;
+    if (hasIncomingCommand) percentage = incomingCommand.x;
+    if (hasIncomingParticle) percentage = incomingParticle.x;
 
     if (isDataPixel(3, ivec2(gl_FragCoord.xy))) {
-        fragColor = (hasIncomingData) ? vec4(incomingData.x, previousColor.g, 0.01, 1.0) : previousColor;
+        fragColor = (hasIncomingParticle) ? vec4(incomingParticle.x, previousColor.g, 0.01, 1.0) : previousColor;
         return;
     }
 

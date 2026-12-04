@@ -41,7 +41,7 @@ void main() {
     float current = mix(startValue, command.x, fadeProgress(command.y, startClock, clock));
 
     // New command: restart the fade from whatever is on screen right now
-    if (hasCmd && cmd != command) {z
+    if (hasCmd && cmd != command) {
         startValue = current;
         startClock = fract(clock);
         command = cmd;
